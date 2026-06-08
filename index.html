@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bacterias Hydra -  biopus.ar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+  <script src="Bacteria.js"></script>
+  <script src="Silueta.js"></script>
+  <script src="funciones.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "hydra-synth": "https://esm.sh/hydra-synth"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="viewport">
+    <!-- P5 canvas layer — full viewport, fixed position. -->
+    <div id="p5-canvas-layer"></div>
+
+    <!-- #row — flex container that holds all three panels.
+         Slides via transform: translateX() as a single unit. -->
+    <div id="row">
+      <div id="ecosystem-area">
+        <div id="eco-title">Bacterias Hydra</div>
+        <div id="ecosystem-bottom-bar">
+          <span id="bacteria-counter">0 bacterias</span>
+          <button id="btn-generar" class="btn-generar">✦ Generar nueva bacteria</button>
+        </div>
+        <a id="biopus-link" href="https://www.biopus.ar" target="_blank" rel="noopener noreferrer">biopus.ar</a>
+      </div>
+
+      <div id="management-column">
+        <div id="management-header">✦ Gestión</div>
+
+        <div id="section-viz" class="management-section drop-target" data-section="viz">
+          <div class="section-icon">◈</div>
+          <div class="section-label">Visualización</div>
+          <div class="section-content" id="viz-section-content">
+            <span class="section-placeholder">Arrastra una bacteria aquí</span>
+          </div>
+        </div>
+
+        <div id="section-comb" class="management-section drop-target" data-section="comb">
+          <div class="section-icon">⊕</div>
+          <div class="section-label">Combinación</div>
+          <div class="section-content" id="comb-section-content">
+            <span class="section-placeholder">Arrastra dos bacterias para combinar</span>
+          </div>
+        </div>
+
+        <div id="section-lib" class="management-section drop-target" data-section="lib">
+          <div class="section-icon">✕</div>
+          <div class="section-label">Liberación</div>
+          <div class="section-content" id="lib-section-content">
+            <span class="section-placeholder">Suelta aquí para liberar</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="visualization-panel">
+        <div id="viz-panel-header">◈ Visualización Hydra</div>
+        <div id="viz-preview-wrap">
+          <div id="viz-preview-placeholder">
+            <span class="placeholder-icon">◈</span>
+            <span>Arrastra una bacteria a Visualización</span>
+          </div>
+        </div>
+        <div id="viz-code-section">
+          <div id="viz-code-header">▸ Código fuente</div>
+          <pre id="viz-code-display"><span class="code-placeholder">Selecciona una bacteria para ver su código Hydra</span></pre>
+          <button id="btn-copy-hydra" class="btn-copy-hydra">Copiar código</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="ecosistema.js"></script>
+</body>
+</html>

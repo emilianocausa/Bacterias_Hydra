@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bacterias Hydra - biopus.ar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+  <script src="Bacteria.js"></script>
+  <script src="Silueta.js"></script>
+  <script src="funciones.js"></script>
+</head>
+<body>
+  <div id="viewport">
+    <!-- ============================================================
+         P5 canvas layer — full viewport, fixed position.
+         The canvas draws behind the panels; management and viz panels
+         cover it with opaque backgrounds.
+         ============================================================ -->
+    <div id="p5-canvas-layer"></div>
+
+    <!-- ============================================================
+         #row — flex container that holds all three panels.
+         The entire row slides via transform: translateX() so that
+         all panels move as a single unit without overlapping.
+
+         Layout when NOT translated:
+           [Eco 85vw][Mgmt 15vw][Viz 80vw]  → 180vw total
+         Normal mode: translateX(0)
+           Viewport shows [0..85vw][85vw..100vw] → Eco + Mgmt
+         Viz mode: translateX(-80vw)
+           Viewport shows [-80vw..5vw][5vw..20vw][20vw..100vw]
+           → 5vw eco strip + Mgmt + Viz
+         ============================================================ -->
+    <div id="row">
+      <div id="ecosystem-area">
+        <div id="ecosystem-bottom-bar">
+          <span id="bacteria-counter">0 bacterias</span>
+          <button id="btn-generar" class="btn-generar">Generar nueva bacteria</button>
+        </div>
+      </div>
+
+      <div id="management-column">
+        <div id="management-header">Gestión</div>
+
+        <div id="section-viz" class="management-section drop-target" data-section="viz">
+          <div class="section-icon">&#9670;</div>
+          <div class="section-label">Visualización</div>
+          <div class="section-content" id="viz-section-content">
+            <span class="section-placeholder">Arrastra una bacteria aquí</span>
+          </div>
+        </div>
+
+        <div id="section-comb" class="management-section drop-target" data-section="comb">
+          <div class="section-icon">&#10010;</div>
+          <div class="section-label">Combinación</div>
+          <div class="section-content" id="comb-section-content">
+            <span class="section-placeholder">Arrastra dos bacterias para combinar</span>
+          </div>
+        </div>
+
+        <div id="section-lib" class="management-section drop-target" data-section="lib">
+          <div class="section-icon">&#10005;</div>
+          <div class="section-label">Liberación</div>
+          <div class="section-content" id="lib-section-content">
+            <span class="section-placeholder">Suelta aquí para liberar</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="visualization-panel">
+        <div id="viz-panel-header">Visualización Hydra</div>
+        <div id="viz-preview-wrap">
+          <div id="viz-preview-placeholder">
+            <span class="placeholder-icon">&#9670;</span>
+            <span>Arrastra una bacteria a Visualización</span>
+          </div>
+        </div>
+        <div id="viz-code-section">
+          <div id="viz-code-header">Código fuente</div>
+          <pre id="viz-code-display"><span class="code-placeholder">Selecciona una bacteria para ver su código Hydra</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="ecosistema.js"></script>
+</body>
+</html>
